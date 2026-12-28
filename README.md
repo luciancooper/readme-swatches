@@ -8,6 +8,8 @@ Add your hex color code to the end of the URL like this (omit the `#`):
 
 [`https://readme-swatches.vercel.app/0080FF`](https://readme-swatches.vercel.app/0080FF)
 
+For transparency, use `RGBA` or `RRGGBBAA`. For example, `FF00FF80` is magenta at approximately 50% opacity. The last byte ranges from `00` (transparent) to `FF` (opaque).
+
 And add any of the following query parameters to the end of the URL to customize the swatch:
 
 | Parameter | Description | Default |
