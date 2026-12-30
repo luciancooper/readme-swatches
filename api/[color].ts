@@ -11,9 +11,9 @@ function resolveStyle(prop: string, fallback: SwatchStyle): SwatchStyle {
 }
 
 function parseColor(color: string): string | null {
-    if (!/^#?(?:[0-9a-f]{6}|[0-9a-f]{3})$/i.test(color)) return null;
+    if (!/^#?(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(color)) return null;
     let hex = color.replace(/^#?/, '').toUpperCase();
-    if (hex.length === 3) hex = [...hex].map((h) => h + h).join('');
+    if (hex.length <= 4) hex = [...hex].map((h) => h + h).join('');
     return `#${hex}`;
 }
 
@@ -30,12 +30,15 @@ export default function endpoint(req: VercelRequest, res: VercelResponse) {
         width = left + size + right,
         height = top + size + bottom;
     // create swatch shape
+    const fill = `fill='${color.slice(0, 7)}'` + (color.length === 9
+        ? ` fill-opacity='${parseInt(color.slice(7), 16) / 255}'`
+        : '');
     let shape: string;
     if (style !== 'circle') {
         const radius = style === 'round' ? size / 5 : 0;
-        shape = `<rect fill='${color}' x='${left}' y='${top}' width='${size}' height='${size}' rx='${radius}'/>`;
+        shape = `<rect ${fill} x='${left}' y='${top}' width='${size}' height='${size}' rx='${radius}'/>`;
     } else {
-        shape = `<circle fill='${color}' cx='${left + size / 2}' cy='${top + size / 2}' r='${size / 2}'/>`;
+        shape = `<circle ${fill} cx='${left + size / 2}' cy='${top + size / 2}' r='${size / 2}'/>`;
     }
     // set response header
     res.setHeader('Content-Type', 'image/svg+xml');
